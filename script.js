@@ -1,10 +1,10 @@
 /* ===== PROJETOS =====
 Preencha só com trabalhos reais. Campos vazios ("") aparecem como "A preencher".
-video: link de embed (ex.: https://www.youtube.com/embed/ID). capa e galeria: caminhos de imagem. creditos: texto livre. */
+video: link de embed (ex.: https://www.youtube.com/embed/ID) ou arquivo .mp4 público (reproduzido direto no site). capa e galeria: caminhos de imagem. creditos: texto livre. */
 const PROJETOS=[
-{cliente:"",categoria:"",descricao:"",capa:"",apresentacao:"",contexto:"",objetivo:"",conceito:"",processo:"",participacao:"",video:"",galeria:[],creditos:""},
-{cliente:"",categoria:"",descricao:"",capa:"",apresentacao:"",contexto:"",objetivo:"",conceito:"",processo:"",participacao:"",video:"",galeria:[],creditos:""},
-{cliente:"",categoria:"",descricao:"",capa:"",apresentacao:"",contexto:"",objetivo:"",conceito:"",processo:"",participacao:"",video:"",galeria:[],creditos:""}
+{cliente:"",categoria:"",descricao:"",capa:"",apresentacao:"",contexto:"",objetivo:"",conceito:"",processo:"",participacao:"",video:"https://vhf67v7czaly1alc.public.blob.vercel-storage.com/video1.mp4",galeria:[],creditos:""},
+{cliente:"",categoria:"",descricao:"",capa:"",apresentacao:"",contexto:"",objetivo:"",conceito:"",processo:"",participacao:"",video:"https://vhf67v7czaly1alc.public.blob.vercel-storage.com/video2.mp4",galeria:[],creditos:""},
+{cliente:"",categoria:"",descricao:"",capa:"",apresentacao:"",contexto:"",objetivo:"",conceito:"",processo:"",participacao:"",video:"https://vhf67v7czaly1alc.public.blob.vercel-storage.com/Video3.mp4",galeria:[],creditos:""}
 ];
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),pad=n=>String(n+1).padStart(2,'0');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -24,12 +24,14 @@ function renderList(){
   r.addEventListener('mousemove',e=>{thumb.style.left=Math.min(e.clientX+24,innerWidth-320)+'px';thumb.style.top=(e.clientY-90)+'px'})});
 }
 function renderCase(i){
- const p=PROJETOS[i],n=(i+1)%PROJETOS.length,q=PROJETOS[n],S=t().s;
+ const p=PROJETOS[i],n=(i+1)%PROJETOS.length,q=PROJETOS[n],S=t().s,mp=/\.mp4(\?|$)/i.test(p.video||'');
  const b=(h,v)=>`<div class="blk rv"><h3>${h}</h3>${v?`<p>${esc(v)}</p>`:`<p class="todo">${t().todo}</p>`}</div>`;
  const g=p.galeria.length?p.galeria.map(x=>`<div><img src="${esc(x)}" alt="" style="width:100%;height:100%;object-fit:cover" loading="lazy" decoding="async"></div>`):[1,2,3].map(()=>`<div>${t().img}</div>`);
+ const vidBox=mp?` style="aspect-ratio:9/16;max-width:min(420px,100%);margin:0 auto"`:'';
+ const player=!p.video?t().vid:mp?`<video src="${esc(p.video)}" controls playsinline preload="metadata" aria-label="${t().vid}" style="width:100%;height:100%;object-fit:contain;background:#000"></video>`:`<iframe src="${esc(p.video)}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="${t().vid}"></iframe>`;
  $('#case').innerHTML=`<a class="back" href="#projetos">${t().back}</a><h1 class="serif">${val(p.cliente,t().cli)}</h1>
 <div class="meta"><span>${t().proj} ${pad(i)}</span><span>${val(p.categoria,t().cat)}</span></div>
-<div class="vid rv">${p.video?`<iframe src="${esc(p.video)}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="${t().vid}"></iframe>`:t().vid}</div>
+<div class="vid rv"${vidBox}>${player}</div>
 ${b(S[0],p.apresentacao)}${b(S[1],p.contexto)}${b(S[2],p.objetivo)}${b(S[3],p.conceito)}${b(S[4],p.processo)}${b(S[5],p.participacao)}
 <div class="blk rv"><h3>${S[6]}</h3><div class="gal">${g.join('')}</div></div>${b(S[7],p.creditos)}
 <a class="next rv" href="#/case/${n+1}"><small>${t().next}</small><span>${val(q.cliente,t().proj+' '+pad(n))}</span></a>
